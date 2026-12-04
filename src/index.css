@@ -105,6 +105,16 @@ body.locked {
   box-shadow: 0 10px 40px -10px rgba(220, 188, 124, 0.6);
 }
 
+/* a soft gold light passing over a photo */
+.sheen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 35%, rgba(255, 236, 190, 0.35) 50%, transparent 65%);
+  transform: translateX(-130%);
+  animation: sweep 6s ease-in-out infinite;
+}
+
 /* red velvet surfaces */
 .bg-velvet {
   background:
