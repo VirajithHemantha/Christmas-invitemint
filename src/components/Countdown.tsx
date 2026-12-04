@@ -16,6 +16,39 @@ const calc = () => {
   ] as const;
 };
 
+// Bulbs sit in the middle of the gold band (BAND px wide) around each card:
+// along the edges, plus one tucked into each rounded corner.
+const BAND = 8;
+const C = `${BAND / 2}px`;
+const along = (f: number) => `calc(${BAND / 2}px + (100% - ${BAND}px) * ${f})`;
+const CORNER = '8px';
+const BULBS: { left: string; top: string }[] = [
+  ...[0.22, 0.41, 0.59, 0.78].map((f) => ({ left: along(f), top: C })),
+  ...[0.18, 0.34, 0.5, 0.66, 0.82].map((f) => ({ left: `calc(100% - ${C})`, top: along(f) })),
+  ...[0.78, 0.59, 0.41, 0.22].map((f) => ({ left: along(f), top: `calc(100% - ${C})` })),
+  ...[0.82, 0.66, 0.5, 0.34, 0.18].map((f) => ({ left: C, top: along(f) })),
+  { left: CORNER, top: CORNER },
+  { left: `calc(100% - ${CORNER})`, top: CORNER },
+  { left: `calc(100% - ${CORNER})`, top: `calc(100% - ${CORNER})` },
+  { left: CORNER, top: `calc(100% - ${CORNER})` },
+];
+
+/** A tiny red glass bulb with a warm glow. */
+function Bulb({ left, top, delay }: { left: string; top: string; delay: number }) {
+  return (
+    <span
+      className="absolute h-[6px] w-[6px] -translate-x-1/2 -translate-y-1/2 rounded-full"
+      style={{
+        left,
+        top,
+        background: 'radial-gradient(circle at 35% 30%, #fff 0, #ffb3b3 22%, #ff2a35 52%, #8c0010 100%)',
+        boxShadow: '0 0 4px 1px rgba(255,50,60,0.9), 0 0 12px 3px rgba(255,40,50,0.45)',
+        animation: `bulb 1.8s ease-in-out ${delay}s infinite`,
+      }}
+    />
+  );
+}
+
 const rise = (delay: number) => ({
   initial: { opacity: 0, y: 18 },
   whileInView: { opacity: 1, y: 0 },
@@ -58,23 +91,28 @@ export default function Countdown() {
           until we celebrate
         </motion.h3>
 
-        <motion.div {...rise(0.4)} className="mx-auto mt-9 grid max-w-sm grid-cols-4 gap-2.5">
-          {t.map(([v, label]) => (
+        <motion.div {...rise(0.4)} className="mx-auto mt-9 grid max-w-sm grid-cols-4 gap-2">
+          {t.map(([v, label], k) => (
             <div
               key={label}
-              className="rounded-2xl bg-gradient-to-br from-[#fff1c8] via-[#c99a52] to-[#8a5a1e] p-[1.5px] shadow-[0_14px_24px_-12px_rgba(110,7,16,0.55)]"
+              className="relative rounded-[18px] bg-gradient-to-br from-[#fff1c8] via-[#c99a52] to-[#8a5a1e] shadow-[0_14px_24px_-12px_rgba(110,7,16,0.6)]"
+              style={{ padding: BAND }}
             >
+              {/* marquee of red bulbs, alternate ones glowing in turn */}
+              {BULBS.map((b, i) => (
+                <Bulb key={i} left={b.left} top={b.top} delay={-((i + k) % 2) * 0.9} />
+              ))}
               <div
-                className="rounded-[15px] py-4"
+                className="rounded-[10px] py-3.5 shadow-[inset_0_0_0_1px_rgba(255,220,150,0.35)]"
                 style={{ background: 'radial-gradient(120% 90% at 50% 20%, #c4111f 0%, #8c0b16 60%, #5c060d 100%)' }}
               >
                 <div
-                  className="foil-bright font-serif text-[2.3rem] font-semibold leading-none [font-variant-numeric:lining-nums_tabular-nums]"
+                  className="foil-bright font-serif text-[2.1rem] font-semibold leading-none [font-variant-numeric:lining-nums_tabular-nums]"
                   style={{ filter: 'drop-shadow(0 2px 0 #7d5014)' }}
                 >
                   {String(v).padStart(2, '0')}
                 </div>
-                <div className="font-serif mt-2 text-[10px] font-semibold tracking-[0.22em] text-[#fbe6b0] uppercase">{label}</div>
+                <div className="font-serif mt-2 text-[9px] font-semibold tracking-[0.2em] text-[#fbe6b0] uppercase">{label}</div>
               </div>
             </div>
           ))}

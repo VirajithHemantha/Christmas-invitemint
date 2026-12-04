@@ -206,3 +206,8 @@ body.locked {
     rotate: 360deg;
   }
 }
+
+@keyframes bulb {
+  0%, 100% { opacity: 1; filter: brightness(1.2) saturate(1.1); }
+  50% { opacity: 0.85; filter: brightness(0.75) saturate(1.3); }
+}
