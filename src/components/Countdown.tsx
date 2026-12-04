@@ -1,7 +1,7 @@
 import { useEffect, useId, useState } from 'react';
 import { motion } from 'motion/react';
 import { invite } from '../invite';
-import { Divider, Bauble, HangingStar, Snowflake } from './Ornaments';
+import { Divider, Bauble, HangingStar } from './Ornaments';
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -109,10 +109,6 @@ function HeartFlourish() {
   );
 }
 
-const BOKEH = [
-  [6, 30, 80], [92, 40, 100], [12, 70, 70], [88, 82, 90], [30, 92, 60], [74, 58, 46], [50, 22, 70], [20, 48, 40], [80, 14, 54], [60, 86, 50],
-];
-
 // scattered glitter: [left %, top %, size px]
 const GLITTER = [
   [8, 22, 12], [24, 36, 8], [41, 18, 10], [58, 30, 7], [77, 24, 13], [93, 34, 9], [5, 52, 9], [18, 62, 14], [36, 56, 7],
@@ -125,52 +121,6 @@ function Glitter({ size }: { size: number }) {
     <svg viewBox="0 0 20 20" width={size} height={size} style={{ filter: 'drop-shadow(0 0 3px rgba(255,236,170,0.95))' }}>
       <path d="M10 0 C10.8 7.2 12.8 9.2 20 10 C12.8 10.8 10.8 12.8 10 20 C9.2 12.8 7.2 10.8 0 10 C7.2 9.2 9.2 7.2 10 0Z" fill="#fffaf0" />
     </svg>
-  );
-}
-
-/** A flowing streak of golden light with sparkles drifting along it. */
-function Swoosh({ className, flip = false }: { className: string; flip?: boolean }) {
-  const id = useId().replace(/:/g, '');
-  const paths = ['M-10 150 C 70 120, 140 60, 260 40', 'M-10 168 C 80 140, 160 84, 280 66', 'M-10 132 C 60 110, 120 52, 230 22'];
-  return (
-    <svg viewBox="0 0 280 200" className={`pointer-events-none absolute ${className}`} style={flip ? { scale: '-1 1' } : undefined} fill="none">
-      <defs>
-        <linearGradient id={`s${id}`} x1="0" x2="1">
-          <stop offset="0" stopColor="#ffffff" stopOpacity="1" />
-          <stop offset="0.45" stopColor="#fff0b8" stopOpacity="0.9" />
-          <stop offset="1" stopColor="#ffd97a" stopOpacity="0" />
-        </linearGradient>
-        <filter id={`b${id}`} x="-20%" y="-50%" width="140%" height="200%">
-          <feGaussianBlur stdDeviation="2.2" />
-        </filter>
-      </defs>
-      {paths.map((d, i) => (
-        <g key={i}>
-          <path d={d} stroke={`url(#s${id})`} strokeWidth={[9, 6, 5][i]} filter={`url(#b${id})`} />
-          <path d={d} stroke={`url(#s${id})`} strokeWidth={[2.2, 1.5, 1.1][i]} />
-          <path
-            d={d}
-            stroke="#fffbe6"
-            strokeWidth="2.2"
-            strokeLinecap="round"
-            strokeDasharray="0.1 14"
-            style={{ animation: `swooshflow ${4 + i}s linear infinite` }}
-          />
-        </g>
-      ))}
-    </svg>
-  );
-}
-
-/** A glittering gold snowflake that turns very slowly. */
-function GoldFlake({ className, size, delay = 0 }: { className: string; size: number; delay?: number }) {
-  return (
-    <span className={`pointer-events-none absolute ${className}`} style={{ animation: `twinkle ${4 + delay}s ease-in-out ${-delay}s infinite` }}>
-      <Snowflake
-        className="text-[#fff3cc] drop-shadow-[0_0_2px_#c98a20] drop-shadow-[0_0_8px_rgba(255,220,130,0.95)]"
-        style={{ width: size, height: size, strokeWidth: 1.7, animation: `spinslow ${40 + delay * 6}s linear infinite` }}
-      />
-    </span>
   );
 }
 
@@ -191,43 +141,21 @@ export default function Countdown() {
   return (
     <section
       className="relative overflow-hidden px-5 pb-[clamp(11rem,46vw,15rem)] pt-[clamp(14.5rem,60vw,18rem)] text-center"
-      style={{ background: GOLD_BG }}
+      style={{ background: `url(/xmas/gold-glitter-bg.webp) center / cover no-repeat, ${GOLD_BG}` }}
     >
-      {/* gold shine: bokeh, a slow metallic sweep, glitter and dust */}
+      {/* a soft glow behind the cards and a slow metallic sweep over the glitter */}
       <div aria-hidden className="pointer-events-none absolute inset-0">
-        {BOKEH.map(([x, y, s], i) => (
-          <span
-            key={i}
-            className="absolute rounded-full"
-            style={{
-              left: `${x}%`,
-              top: `${y}%`,
-              width: s,
-              height: s,
-              background: 'radial-gradient(circle, rgba(255,226,150,0.75), rgba(255,196,100,0.22) 55%, transparent 70%)',
-              animation: `twinkle ${3.5 + (i % 4)}s ease-in-out ${-i * 0.9}s infinite`,
-            }}
-          />
-        ))}
+        <div className="absolute inset-0" style={{ background: 'radial-gradient(55% 30% at 50% 55%, rgba(255,250,230,0.55), transparent 75%)' }} />
         <div
           className="absolute inset-0"
           style={{
-            background: 'linear-gradient(115deg, transparent 30%, rgba(255,255,255,0.6) 44%, rgba(255,236,180,0.35) 50%, transparent 62%)',
+            background: 'linear-gradient(115deg, transparent 30%, rgba(255,255,255,0.55) 44%, rgba(255,236,180,0.3) 50%, transparent 62%)',
             backgroundSize: '300% 100%',
             animation: 'goldsweep 7s ease-in-out infinite',
             mixBlendMode: 'soft-light',
           }}
         />
-        <div
-          className="absolute inset-0"
-          style={{
-            backgroundImage:
-              'radial-gradient(1.4px 1.4px at 12% 18%, #fff7d6, transparent), radial-gradient(1.2px 1.2px at 82% 28%, #fff, transparent), radial-gradient(1.6px 1.6px at 64% 72%, #ffe08a, transparent), radial-gradient(1.2px 1.2px at 28% 84%, #fff, transparent), radial-gradient(1.4px 1.4px at 92% 62%, #ffd977, transparent), radial-gradient(1.2px 1.2px at 44% 38%, #fff, transparent), radial-gradient(1.4px 1.4px at 6% 56%, #ffe7a3, transparent), radial-gradient(1px 1px at 56% 8%, #fff, transparent)',
-            backgroundSize: '120px 140px',
-            animation: 'twinkle 4s ease-in-out infinite',
-          }}
-        />
-        {GLITTER.map(([x, y, s], i) => (
+        {GLITTER.slice(0, 12).map(([x, y, s], i) => (
           <span
             key={i}
             className="absolute -translate-x-1/2 -translate-y-1/2"
@@ -237,18 +165,6 @@ export default function Countdown() {
           </span>
         ))}
       </div>
-
-      {/* golden light streaks */}
-      <Swoosh className="left-0 top-[24%] w-[78%]" />
-      <Swoosh className="right-0 top-[58%] w-[70%]" flip />
-
-      {/* gold snowflakes */}
-      <GoldFlake className="left-[42%] top-[22%]" size={34} delay={0} />
-      <GoldFlake className="right-[4%] top-[27%]" size={40} delay={1.5} />
-      <GoldFlake className="left-[4%] top-[36%]" size={30} delay={0.8} />
-      <GoldFlake className="left-[2%] top-[66%]" size={42} delay={2.2} />
-      <GoldFlake className="right-[5%] top-[50%] " size={28} delay={1.1} />
-      <GoldFlake className="right-[8%] top-[78%]" size={26} delay={2.8} />
 
       {/* poinsettia garlands */}
       <img src="/xmas/garland-poinsettia.webp" alt="" className="pointer-events-none absolute left-0 top-0 w-[52%] max-w-[300px] mix-blend-multiply" />
