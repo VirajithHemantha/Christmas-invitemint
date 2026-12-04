@@ -1,20 +1,9 @@
-import { useEffect, useState } from 'react';
 import { motion } from 'motion/react';
 import { CalendarDays } from 'lucide-react';
 import { invite, googleCalendarLink } from '../invite';
 import { Snowflake, Divider, GoldStar, Bauble, HangingStar } from './Ornaments';
 
 const ease = [0.22, 1, 0.36, 1] as const;
-
-const calc = () => {
-  const d = Math.max(0, +new Date(invite.start) - Date.now());
-  return [
-    [Math.floor(d / 864e5), 'days'],
-    [Math.floor((d / 36e5) % 24), 'hours'],
-    [Math.floor((d / 6e4) % 60), 'min'],
-    [Math.floor((d / 1e3) % 60), 'sec'],
-  ] as const;
-};
 
 /** A sagging string of big warm bulbs. */
 function Bulbs() {
@@ -76,11 +65,6 @@ function SantaHat({ className = '' }: { className?: string }) {
 }
 
 export default function SaveDate() {
-  const [t, setT] = useState(calc);
-  useEffect(() => {
-    const id = setInterval(() => setT(calc()), 1000);
-    return () => clearInterval(id);
-  }, []);
   const [weekday, dm] = invite.dateLong.split(', ');
   const day = dm?.split(' ')[0] ?? '';
   const month = dm?.split(' ').slice(1).join(' ') ?? '';
@@ -196,20 +180,6 @@ export default function SaveDate() {
         <motion.p {...rise(0.9)} className="font-serif mt-6 text-[1.45rem] italic text-[#fff3dc] [text-shadow:0_2px_8px_rgba(60,0,0,0.6)]">
           {weekday} · {invite.time} {invite.timeNote}
         </motion.p>
-
-        <motion.div {...rise(1)} className="mx-auto mt-7 flex max-w-sm items-stretch">
-          {t.map(([v, label], i) => (
-            <div key={label} className="flex flex-1 items-stretch">
-              {i > 0 && <span className="w-px bg-gradient-to-b from-transparent via-[#f3d48f]/70 to-transparent" />}
-              <div className="flex-1">
-                <div className="foil-bright font-serif text-[2.6rem] font-semibold leading-none [font-variant-numeric:lining-nums_tabular-nums]" style={{ filter: 'drop-shadow(0 2px 0 #8a5a1e)' }}>
-                  {String(v).padStart(2, '0')}
-                </div>
-                <div className="font-serif mt-2 text-[11px] font-medium tracking-[0.25em] text-[#fff3dc] uppercase">{label}</div>
-              </div>
-            </div>
-          ))}
-        </motion.div>
 
         <motion.div {...rise(1.2)} className="mt-9 flex items-center justify-center gap-3">
           <span className="h-px max-w-16 flex-1 bg-gradient-to-r from-transparent to-[#f3d48f]" />

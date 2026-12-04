@@ -4,6 +4,7 @@ import DoorReveal from './components/DoorReveal';
 import Snowfall from './components/Snowfall';
 import Hero from './components/Hero';
 import SaveDate from './components/SaveDate';
+import Countdown from './components/Countdown';
 import SleighWatermark from './components/SleighWatermark';
 import Venue from './components/Venue';
 import DressCode from './components/DressCode';
@@ -33,6 +34,7 @@ export default function App() {
       <main className="relative">
         <Hero ready={heroReady} />
         <SaveDate />
+        <Countdown />
         <Venue />
         <DressCode />
         <Rsvp onOpen={() => setRsvpOpen(true)} />
