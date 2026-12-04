@@ -22,15 +22,26 @@ export default function DoorReveal({ onOpening, onDone }: { onOpening: () => voi
     }, FADE_MS);
   };
 
+  const [needsTap, setNeedsTap] = useState(false);
+
+  const start = () => {
+    const v = video.current;
+    if (!v) return;
+    // React does not write `muted` as an attribute, and browsers only autoplay muted video
+    v.muted = true;
+    v.defaultMuted = true;
+    v.setAttribute('muted', '');
+    v.playbackRate = SPEED;
+    v.play()
+      .then(() => setNeedsTap(false))
+      .catch(() => setNeedsTap(true)); // e.g. iOS Low Power Mode: wait for a tap instead of skipping
+  };
+
   useEffect(() => {
     document.body.classList.add('locked');
-    const v = video.current;
-    if (v) {
-      v.playbackRate = SPEED;
-      v.play().catch(() => finish());
-    }
+    start();
     // safety net in case the video stalls or never loads
-    const guard = setTimeout(finish, 12000);
+    const guard = setTimeout(() => video.current && !video.current.paused && finish(), 15000);
     return () => clearTimeout(guard);
   }, []);
 
@@ -50,8 +61,18 @@ export default function DoorReveal({ onOpening, onDone }: { onOpening: () => voi
         onTimeUpdate={(e) => e.currentTarget.currentTime >= OPENING_AT && finish()}
         onEnded={finish}
         onError={finish}
+        onClick={() => needsTap && start()}
         className="absolute inset-0 h-full w-full object-cover"
       />
+
+      {needsTap && (
+        <button
+          onClick={start}
+          className="font-serif absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#f3d48f] bg-[#7a0812]/60 px-7 py-3.5 text-[13px] tracking-[0.3em] text-[#fbe6b0] shadow-[0_0_24px_rgba(255,200,120,0.4)] backdrop-blur-sm"
+        >
+          KNOCK KNOCK
+        </button>
+      )}
 
       {/* warm glow that blooms as the doors open */}
       <motion.div
