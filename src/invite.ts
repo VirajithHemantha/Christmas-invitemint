@@ -16,9 +16,10 @@ export const invite = {
   timeNote: 'until late',
 
   // Where
-  venue: 'Cinnamon Grand',
-  venueArea: 'Colombo 03',
-  mapLink: 'https://www.google.com/maps/search/?api=1&query=Cinnamon+Grand+Colombo',
+  venue: 'Our Home',
+  address: '25 Flower Road',
+  venueArea: 'Colombo 07',
+  mapLink: '', // optional: paste a Google Maps share link; otherwise built from the address
 
   // Little extras
   dressCode: 'Red, Gold & Sparkle',
@@ -43,7 +44,12 @@ export const googleCalendarLink = () => {
     text: `${invite.eventName} ${invite.year}`,
     dates: `${toUtcStamp(invite.start)}/${toUtcStamp(invite.end)}`,
     details: `${invite.eventName} · ${invite.host}`,
-    location: `${invite.venue}, ${invite.venueArea}`,
+    location: fullAddress(),
   });
   return `https://calendar.google.com/calendar/render?${p.toString()}`;
 };
+
+export const fullAddress = () => [invite.address, invite.venueArea].filter(Boolean).join(', ');
+
+export const mapsLink = () =>
+  invite.mapLink || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(fullAddress())}`;

@@ -1,6 +1,6 @@
 import { motion } from 'motion/react';
 import { MapPin } from 'lucide-react';
-import { invite } from '../invite';
+import { invite, mapsLink } from '../invite';
 import { Divider, Bauble, HangingStar } from './Ornaments';
 
 const ease = [0.22, 1, 0.36, 1] as const;
@@ -93,22 +93,23 @@ export default function Venue() {
           <Divider />
         </motion.div>
         <motion.p {...rise(0.55)} className="font-serif mt-5 text-2xl italic text-[#fff3dc] [font-variant-numeric:lining-nums] [text-shadow:0_2px_8px_rgba(60,0,0,0.6)]">
-          {invite.venueArea}
+          {invite.address && <span className="block">{invite.address}</span>}
+          <span className="block">{invite.venueArea}</span>
         </motion.p>
 
-        {/* the hotel at dusk, in a gold frame */}
+        {/* our home, glowing for Christmas, in a gold frame */}
         <motion.div
           initial={{ opacity: 0, y: 40, clipPath: 'inset(12% 12% 12% 12% round 24px)' }}
           whileInView={{ opacity: 1, y: 0, clipPath: 'inset(0% 0% 0% 0% round 22px)' }}
           viewport={{ once: true, amount: 0.35 }}
           transition={{ duration: 1.6, ease }}
-          className="relative mx-auto mt-9 w-full max-w-[460px] rounded-[22px] bg-gradient-to-br from-[#fff1c8] via-[#c99a52] to-[#6e4a18] p-[2px] shadow-[0_0_50px_rgba(255,190,110,0.35),0_30px_50px_-20px_rgba(30,0,0,0.9)]"
+          className="relative mx-auto mt-9 w-[82%] max-w-[340px] rounded-[22px] bg-gradient-to-br from-[#fff1c8] via-[#c99a52] to-[#6e4a18] p-[2px] shadow-[0_0_50px_rgba(255,190,110,0.35),0_30px_50px_-20px_rgba(30,0,0,0.9)]"
         >
           <div className="relative overflow-hidden rounded-[20px]">
             <img
-              src="/xmas/hotel.webp"
-              alt={`${invite.venue} decorated for Christmas at dusk`}
-              className="aspect-[16/10] w-full object-cover"
+              src="/xmas/home.webp"
+              alt="A snowy cabin glowing with Christmas lights, a wreath, a snowman and a sleigh of gifts"
+              className="aspect-[4/5] w-full object-cover"
               style={{ animation: 'kenburns 24s ease-in-out infinite alternate' }}
             />
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#3e040a]/45 via-transparent to-transparent" />
@@ -118,7 +119,7 @@ export default function Venue() {
 
         <motion.a
           {...rise(0.75)}
-          href={invite.mapLink}
+          href={mapsLink()}
           target="_blank"
           rel="noopener noreferrer"
           className="font-serif mt-9 inline-flex items-center gap-3 rounded-full border border-[#f3d48f] bg-[#7a0812]/40 px-7 py-3.5 text-[15px] font-medium tracking-[0.18em] text-[#fbe6b0] shadow-[0_0_24px_rgba(255,200,120,0.35),inset_0_0_14px_rgba(255,200,120,0.15)] transition hover:bg-[#f3d48f]/15"
