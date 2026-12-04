@@ -110,8 +110,29 @@ function HeartFlourish() {
 }
 
 const BOKEH = [
-  [6, 30, 70], [92, 40, 90], [12, 70, 60], [88, 82, 80], [30, 92, 50], [74, 58, 40], [50, 22, 60], [20, 48, 34], [80, 14, 46],
+  [6, 30, 80], [92, 40, 100], [12, 70, 70], [88, 82, 90], [30, 92, 60], [74, 58, 46], [50, 22, 70], [20, 48, 40], [80, 14, 54], [60, 86, 50],
 ];
+
+// scattered glitter: [left %, top %, size px]
+const GLITTER = [
+  [8, 22, 12], [24, 36, 8], [41, 18, 10], [58, 30, 7], [77, 24, 13], [93, 34, 9], [5, 52, 9], [18, 62, 14], [36, 56, 7],
+  [64, 50, 9], [86, 58, 12], [96, 70, 8], [10, 80, 10], [28, 74, 8], [47, 88, 12], [70, 78, 9], [84, 92, 11], [55, 66, 6],
+  [33, 94, 9], [90, 10, 8], [15, 8, 7], [68, 42, 6],
+];
+
+function Glitter({ size }: { size: number }) {
+  return (
+    <svg viewBox="0 0 20 20" width={size} height={size} style={{ filter: 'drop-shadow(0 0 3px rgba(255,236,170,0.95))' }}>
+      <path d="M10 0 C10.8 7.2 12.8 9.2 20 10 C12.8 10.8 10.8 12.8 10 20 C9.2 12.8 7.2 10.8 0 10 C7.2 9.2 9.2 7.2 10 0Z" fill="#fffaf0" />
+    </svg>
+  );
+}
+
+const GOLD_BG = [
+  'radial-gradient(60% 34% at 50% 60%, rgba(255,251,232,0.95), rgba(255,240,200,0.4) 55%, transparent 80%)',
+  'radial-gradient(70% 30% at 50% 0%, rgba(255,246,228,0.9), transparent 75%)',
+  'linear-gradient(180deg, #fbe8c8 0%, #f7dbab 28%, #f1c985 58%, #e6b263 82%, #d89c48 100%)',
+].join(', ');
 
 /** A cream-and-gold pause between the red sections, ticking down to the night. */
 export default function Countdown() {
@@ -124,9 +145,9 @@ export default function Countdown() {
   return (
     <section
       className="relative overflow-hidden px-5 pb-24 pt-[clamp(14.5rem,60vw,18rem)] text-center"
-      style={{ background: 'radial-gradient(85% 60% at 50% 42%, #fff8ee 0%, #fcecd6 40%, #f6d6b0 75%, #eec092 100%)' }}
+      style={{ background: GOLD_BG }}
     >
-      {/* warm bokeh and gold dust */}
+      {/* gold shine: bokeh, a slow metallic sweep, glitter and dust */}
       <div aria-hidden className="pointer-events-none absolute inset-0">
         {BOKEH.map(([x, y, s], i) => (
           <span
@@ -137,28 +158,47 @@ export default function Countdown() {
               top: `${y}%`,
               width: s,
               height: s,
-              background: 'radial-gradient(circle, rgba(255,214,140,0.55), rgba(255,190,110,0.15) 55%, transparent 70%)',
+              background: 'radial-gradient(circle, rgba(255,226,150,0.75), rgba(255,196,100,0.22) 55%, transparent 70%)',
               animation: `twinkle ${3.5 + (i % 4)}s ease-in-out ${-i * 0.9}s infinite`,
             }}
           />
         ))}
         <div
-          className="absolute inset-0 opacity-70"
+          className="absolute inset-0"
           style={{
-            backgroundImage:
-              'radial-gradient(1.2px 1.2px at 12% 18%, #fff7d6, transparent), radial-gradient(1px 1px at 82% 28%, #fff, transparent), radial-gradient(1.4px 1.4px at 64% 72%, #ffe9b0, transparent), radial-gradient(1px 1px at 28% 84%, #fff, transparent), radial-gradient(1.2px 1.2px at 92% 62%, #fff4cc, transparent), radial-gradient(1px 1px at 44% 38%, #fff, transparent)',
-            backgroundSize: '140px 160px',
+            background: 'linear-gradient(115deg, transparent 30%, rgba(255,255,255,0.6) 44%, rgba(255,236,180,0.35) 50%, transparent 62%)',
+            backgroundSize: '300% 100%',
+            animation: 'goldsweep 7s ease-in-out infinite',
+            mixBlendMode: 'soft-light',
           }}
         />
+        <div
+          className="absolute inset-0"
+          style={{
+            backgroundImage:
+              'radial-gradient(1.4px 1.4px at 12% 18%, #fff7d6, transparent), radial-gradient(1.2px 1.2px at 82% 28%, #fff, transparent), radial-gradient(1.6px 1.6px at 64% 72%, #ffe08a, transparent), radial-gradient(1.2px 1.2px at 28% 84%, #fff, transparent), radial-gradient(1.4px 1.4px at 92% 62%, #ffd977, transparent), radial-gradient(1.2px 1.2px at 44% 38%, #fff, transparent), radial-gradient(1.4px 1.4px at 6% 56%, #ffe7a3, transparent), radial-gradient(1px 1px at 56% 8%, #fff, transparent)',
+            backgroundSize: '120px 140px',
+            animation: 'twinkle 4s ease-in-out infinite',
+          }}
+        />
+        {GLITTER.map(([x, y, s], i) => (
+          <span
+            key={i}
+            className="absolute -translate-x-1/2 -translate-y-1/2"
+            style={{ left: `${x}%`, top: `${y}%`, animation: `twinkle ${2 + (i % 5) * 0.5}s ease-in-out ${-i * 0.55}s infinite` }}
+          >
+            <Glitter size={Math.round(s * 1.4)} />
+          </span>
+        ))}
         <Snowflake className="absolute left-[3%] top-[48%] h-14 w-14 text-white/70" />
-        <Snowflake className="absolute right-[5%] top-[60%] h-10 w-10 text-[#e0b070]/50" />
+        <Snowflake className="absolute right-[5%] top-[60%] h-10 w-10 text-white/50" />
       </div>
 
       {/* poinsettia garlands */}
-      <img src="/xmas/garland-poinsettia.webp" alt="" className="pointer-events-none absolute left-0 top-0 w-[52%] max-w-[300px]" />
-      <img src="/xmas/garland-poinsettia.webp" alt="" className="pointer-events-none absolute right-0 top-0 w-[52%] max-w-[300px] -scale-x-100" />
-      <img src="/xmas/garland-poinsettia.webp" alt="" className="pointer-events-none absolute bottom-0 left-0 w-[22%] max-w-[130px] -scale-y-100 opacity-90" />
-      <img src="/xmas/garland-poinsettia.webp" alt="" className="pointer-events-none absolute bottom-0 right-0 w-[22%] max-w-[130px] -scale-100 opacity-90" />
+      <img src="/xmas/garland-poinsettia.webp" alt="" className="pointer-events-none absolute left-0 top-0 w-[52%] max-w-[300px] mix-blend-multiply" />
+      <img src="/xmas/garland-poinsettia.webp" alt="" className="pointer-events-none absolute right-0 top-0 w-[52%] max-w-[300px] -scale-x-100 mix-blend-multiply" />
+      <img src="/xmas/garland-poinsettia.webp" alt="" className="pointer-events-none absolute bottom-0 left-0 w-[22%] max-w-[130px] -scale-y-100 mix-blend-multiply" />
+      <img src="/xmas/garland-poinsettia.webp" alt="" className="pointer-events-none absolute bottom-0 right-0 w-[22%] max-w-[130px] -scale-100 mix-blend-multiply" />
 
       {/* ornaments on red ribbons */}
       <Bauble x="33%" len={92} size={54} kind="ornate" delay={0.2} thread="red" />
