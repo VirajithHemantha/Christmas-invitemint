@@ -15,9 +15,14 @@ export function Snowflake({ className = '' }: { className?: string }) {
   );
 }
 
-export function Divider({ tone = 'gold' }: { tone?: 'gold' | 'red' }) {
-  const c = tone === 'red' ? 'text-[#a3121f]' : 'text-[#f3d48f]';
-  const line = tone === 'red' ? 'to-[#a3121f]/70' : 'to-[#f3d48f]/80';
+const DIVIDER_TONES = {
+  gold: ['text-[#f3d48f]', 'to-[#f3d48f]/80'],
+  red: ['text-[#a3121f]', 'to-[#a3121f]/70'],
+  antique: ['text-[#b07a2a]', 'to-[#b07a2a]/80'],
+} as const;
+
+export function Divider({ tone = 'gold' }: { tone?: keyof typeof DIVIDER_TONES }) {
+  const [c, line] = DIVIDER_TONES[tone];
   return (
     <div className={`flex items-center justify-center gap-3 ${c}`}>
       <span className={`h-px w-24 bg-gradient-to-r from-transparent ${line}`} />
