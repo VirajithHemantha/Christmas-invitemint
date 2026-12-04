@@ -11,6 +11,7 @@ const PAUSE_MS = 14000; // quiet time between flights
  */
 export default function SleighWatermark() {
   const ref = useRef<HTMLVideoElement>(null);
+  const wrap = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
 
   // Fly, fade, rest, repeat.
@@ -18,6 +19,9 @@ export default function SleighWatermark() {
     const v = ref.current!;
     let timer: ReturnType<typeof setTimeout>;
 
+    // React does not write `muted` as an attribute; browsers only autoplay muted video
+    v.muted = true;
+    v.defaultMuted = true;
     const fly = () => {
       v.currentTime = 0;
       v.play()
@@ -44,7 +48,7 @@ export default function SleighWatermark() {
 
   // Keep it between the bottom of the hero and the top of the footer.
   useEffect(() => {
-    const v = ref.current!;
+    const v = wrap.current!;
     const hero = document.getElementById('hero');
     const footer = document.querySelector('main footer');
     let raf = 0;
@@ -71,19 +75,22 @@ export default function SleighWatermark() {
   }, []);
 
   return (
-    <video
-      ref={ref}
+    <div
+      ref={wrap}
       aria-hidden
-      src="/xmas/sleigh-night.mp4"
-      muted
-      playsInline
-      preload="auto"
-      className="pointer-events-none fixed inset-0 z-[5] h-full w-full object-cover transition-opacity duration-[1400ms] ease-in-out"
-      style={{
-        mixBlendMode: 'screen',
-        filter: 'brightness(0.95) contrast(1.7) saturate(1.2)',
-        opacity: visible ? 0.55 : 0,
-      }}
-    />
+      className="pointer-events-none fixed inset-0 z-[5] transition-opacity duration-[1400ms] ease-in-out"
+      style={{ mixBlendMode: 'screen', opacity: visible ? 0.38 : 0 }}
+    >
+      {/* drawn a little smaller than the screen so the sleigh stays a subtle watermark */}
+      <video
+        ref={ref}
+        src="/xmas/sleigh-night.mp4"
+        muted
+        playsInline
+        preload="auto"
+        className="h-full w-full scale-[0.72] object-cover"
+        style={{ filter: 'brightness(0.95) contrast(1.7) saturate(1.2)' }}
+      />
+    </div>
   );
 }
