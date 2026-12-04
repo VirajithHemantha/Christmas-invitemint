@@ -6,3 +6,7 @@ coverage/
 *.log
 .env*
 !.env.example
+
+# raw source assets (optimized copies live in public/xmas)
+public/use/
+public/ball/
