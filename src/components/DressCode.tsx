@@ -14,9 +14,9 @@ const rise = (delay: number) => ({
 function Label({ children }: { children: string }) {
   return (
     <div className="flex items-center justify-center gap-3">
-      <span className="h-px w-10 bg-gradient-to-r from-transparent to-[#f3d48f]" />
-      <span className="font-script text-4xl text-[#fbe6b0] [text-shadow:0_2px_8px_rgba(60,0,0,0.6)]">{children}</span>
-      <span className="h-px w-10 bg-gradient-to-l from-transparent to-[#f3d48f]" />
+      <span className="h-px w-10 bg-gradient-to-r from-transparent to-[#a3121f]/70" />
+      <span className="font-script text-4xl text-[#8c0b16] [text-shadow:0_1px_0_rgba(255,255,255,0.6)]">{children}</span>
+      <span className="h-px w-10 bg-gradient-to-l from-transparent to-[#a3121f]/70" />
     </div>
   );
 }
@@ -28,7 +28,7 @@ function Showcase({ src, from, label }: { src: string; from: 'left' | 'right'; l
       <div
         aria-hidden
         className="absolute inset-x-[4%] bottom-[-4%] h-[22%] rounded-[50%] blur-md"
-        style={{ background: 'radial-gradient(closest-side, rgba(255,215,140,0.55), rgba(255,180,90,0.15) 60%, transparent)' }}
+        style={{ background: 'radial-gradient(closest-side, rgba(255,255,255,0.85), rgba(255,240,210,0.35) 60%, transparent)' }}
       />
       <motion.img
         src={src}
@@ -37,7 +37,7 @@ function Showcase({ src, from, label }: { src: string; from: 'left' | 'right'; l
         whileInView={{ opacity: 1, x: 0 }}
         viewport={{ once: true, amount: 0.3 }}
         transition={{ duration: 1.4, ease }}
-        className="relative mx-auto w-full max-w-[520px] drop-shadow-[0_18px_22px_rgba(40,0,0,0.55)]"
+        className="relative mx-auto w-full max-w-[520px] drop-shadow-[0_18px_20px_rgba(90,40,0,0.35)]"
       />
     </div>
   );
@@ -54,27 +54,27 @@ export default function DressCode() {
   return (
     <section
       className="relative overflow-hidden px-5 pb-24 pt-40 text-center"
-      style={{ background: 'radial-gradient(90% 50% at 50% 30%, #b8121e 0%, #8c0b16 45%, #5c060d 85%, #3e040a 100%)' }}
+      style={{ background: 'radial-gradient(90% 50% at 50% 30%, #fffaf0 0%, #f8ead0 35%, #ecd3a0 75%, #d9b46e 100%)' }}
     >
       <img src="/xmas/corner-garland.webp" alt="" className="pointer-events-none absolute -left-5 -top-5 w-[38%] max-w-[230px]" />
       <img src="/xmas/corner-garland.webp" alt="" className="pointer-events-none absolute -right-5 -top-5 w-[38%] max-w-[230px] -scale-x-100" />
       <HangingStar x="44%" len={60} size={40} delay={0.4} />
 
       <div className="relative z-10">
-        <motion.p {...rise(0)} className="font-serif text-[13px] font-medium tracking-[0.42em] text-[#fbe6b0]">
+        <motion.p {...rise(0)} className="font-serif text-[13px] font-semibold tracking-[0.42em] text-[#8c0b16]">
           DRESS CODE
         </motion.p>
         <motion.div {...rise(0.1)} className="mt-3">
-          <Divider />
+          <Divider tone="red" />
         </motion.div>
         <motion.h3
           {...rise(0.2)}
-          className="foil-bright font-script mt-4 text-[clamp(3.2rem,14vw,5rem)] leading-[1.05]"
-          style={{ filter: 'drop-shadow(0 2px 0 #8a5a1e) drop-shadow(0 8px 14px rgba(40,0,0,0.5))' }}
+          className="foil-red font-script mt-4 text-[clamp(3.2rem,14vw,5rem)] leading-[1.05]"
+          style={{ filter: 'drop-shadow(0 2px 0 #c99a52) drop-shadow(0 8px 12px rgba(110,7,16,0.25))' }}
         >
           {invite.dressCode}
         </motion.h3>
-        <motion.p {...rise(0.3)} className="font-serif mt-3 text-xl italic text-[#fff3dc]/90">
+        <motion.p {...rise(0.3)} className="font-serif mt-3 text-xl italic text-[#5c060d]/85">
           festive formal · velvet, satin &amp; sequins
         </motion.p>
 
@@ -103,7 +103,7 @@ export default function DressCode() {
               <img
                 src={a.src}
                 alt={a.label}
-                className="drop-shadow-[0_10px_12px_rgba(40,0,0,0.55)]"
+                className="drop-shadow-[0_10px_12px_rgba(90,40,0,0.35)]"
                 style={{ width: a.w, animation: `floaty ${3.4 + i * 0.5}s ease-in-out ${-i * 0.7}s infinite` }}
               />
             </motion.div>

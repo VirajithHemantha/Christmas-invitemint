@@ -60,6 +60,15 @@ body.locked {
   animation: foil 9s linear infinite;
 }
 
+.foil-red {
+  background: linear-gradient(105deg, #6e0710 0%, #a3101c 22%, #c8161f 40%, #e2413c 50%, #b3121f 64%, #8c0b16 82%, #6e0710 100%);
+  background-size: 250% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: foil 9s linear infinite;
+}
+
 .foil-bright {
   background: linear-gradient(105deg, #e9c47c 0%, #fff6dc 22%, #f4d58e 40%, #ffffff 50%, #ecc778 64%, #fff1c8 82%, #e9c47c 100%);
   background-size: 250% auto;
