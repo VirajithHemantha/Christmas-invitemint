@@ -43,13 +43,27 @@ const BALLS: Record<BallKind, { src: string; scale: number }> = {
   plaid: { src: '/xmas/ball-plaid.webp', scale: 1.3 },
 };
 
-/** A Christmas ball hanging on a gold thread, swaying gently. */
-export function Bauble({ x, len, size, kind, delay }: { x: string; len: number; size: number; kind: BallKind; delay: number }) {
+export type ThreadTone = 'gold' | 'red';
+
+/** The string an ornament hangs from: a fine gold thread, or a red satin ribbon for light backgrounds. */
+function Thread({ len, tone }: { len: number; tone: ThreadTone }) {
+  return tone === 'red' ? (
+    <span
+      className="mx-auto block w-[2.5px] rounded-full shadow-[0_1px_2px_rgba(90,0,0,0.35)]"
+      style={{ height: len, background: 'linear-gradient(90deg, #6e0710, #d42a34 45%, #ff7a7a 55%, #8c0b16)' }}
+    />
+  ) : (
+    <span className="mx-auto block w-px bg-gradient-to-b from-[#f3d48f]/30 to-[#f3d48f]" style={{ height: len }} />
+  );
+}
+
+/** A Christmas ball hanging on a thread, swaying gently. */
+export function Bauble({ x, len, size, kind, delay, thread = 'gold' }: { x: string; len: number; size: number; kind: BallKind; delay: number; thread?: ThreadTone }) {
   const ball = BALLS[kind];
   return (
     <div className="absolute top-0 -translate-x-1/2" style={{ left: x }}>
       <div className="flex origin-top flex-col items-center" style={{ animation: `sway ${3.6 + delay}s ease-in-out ${-delay * 1.7}s infinite` }}>
-        <span className="block w-px bg-gradient-to-b from-[#f3d48f]/30 to-[#f3d48f]" style={{ height: len }} />
+        <Thread len={len} tone={thread} />
         <img
           src={ball.src}
           alt=""
@@ -63,11 +77,11 @@ export function Bauble({ x, len, size, kind, delay }: { x: string; len: number; 
 }
 
 /** A gold star dangling on a thread. */
-export function HangingStar({ x, top = '0%', len, size, delay }: { x: string; top?: string; len: number; size: number; delay: number }) {
+export function HangingStar({ x, top = '0%', len, size, delay, thread = 'gold' }: { x: string; top?: string; len: number; size: number; delay: number; thread?: ThreadTone }) {
   return (
     <div className="absolute" style={{ left: x, top }}>
       <div className="origin-top" style={{ animation: `sway ${3.8 + delay}s ease-in-out ${-delay * 1.3}s infinite` }}>
-        <span className="mx-auto block w-px bg-gradient-to-b from-[#f3d48f]/30 to-[#f3d48f]" style={{ height: len }} />
+        <Thread len={len} tone={thread} />
         <GoldStar
           className="-mt-1 drop-shadow-[0_0_10px_rgba(255,210,120,0.65)]"
           style={{ width: size, height: size }}

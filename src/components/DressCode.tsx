@@ -1,6 +1,7 @@
 import { motion } from 'motion/react';
 import { invite } from '../invite';
 import { Divider, HangingStar } from './Ornaments';
+import GoldBackdrop from './GoldBackdrop';
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -53,12 +54,12 @@ const ACCESSORIES = [
 export default function DressCode() {
   return (
     <section
-      className="relative overflow-hidden px-5 pb-24 pt-40 text-center"
-      style={{ background: 'radial-gradient(90% 50% at 50% 30%, #fffaf0 0%, #f8ead0 35%, #ecd3a0 75%, #d9b46e 100%)' }}
+      className="relative overflow-hidden bg-[#f6e6c4] px-5 pb-24 pt-40 text-center"
     >
+      <GoldBackdrop />
       <img src="/xmas/corner-garland.webp" alt="" className="pointer-events-none absolute -left-5 -top-5 w-[38%] max-w-[230px]" />
       <img src="/xmas/corner-garland.webp" alt="" className="pointer-events-none absolute -right-5 -top-5 w-[38%] max-w-[230px] -scale-x-100" />
-      <HangingStar x="44%" len={60} size={40} delay={0.4} />
+      <HangingStar x="44%" len={60} size={40} delay={0.4} thread="red" />
 
       <div className="relative z-10">
         <motion.p {...rise(0)} className="font-serif text-[13px] font-semibold tracking-[0.42em] text-[#8c0b16]">

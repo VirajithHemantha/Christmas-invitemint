@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import { motion } from 'motion/react';
 import { invite } from '../invite';
-import { Divider, Bauble, HangingStar, Snowflake } from './Ornaments';
+import { Divider, Bauble, HangingStar } from './Ornaments';
+import GoldBackdrop from './GoldBackdrop';
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -32,19 +33,15 @@ export default function Countdown() {
 
   return (
     <section
-      className="relative overflow-hidden px-5 pb-24 pt-44 text-center"
-      style={{ background: 'radial-gradient(90% 70% at 50% 40%, #fffaf0 0%, #f8ead0 40%, #ecd3a0 78%, #d9b46e 100%)' }}
+      className="relative overflow-hidden bg-[#f6e6c4] px-5 pb-24 pt-44 text-center"
     >
-      {/* soft snowflakes */}
-      <Snowflake className="absolute left-[5%] top-[52%] h-14 w-14 text-[#c99a52]/30" />
-      <Snowflake className="absolute right-[6%] top-[70%] h-16 w-16 text-[#c99a52]/25" />
-      <Snowflake className="absolute right-[30%] top-[86%] h-8 w-8 text-[#c99a52]/35" />
+      <GoldBackdrop />
 
       {/* red baubles swinging from the top */}
-      <Bauble x="14%" len={90} size={50} kind="red" delay={0.2} />
-      <HangingStar x="32%" len={50} size={34} delay={1.1} />
-      <Bauble x="68%" len={56} size={46} kind="plaid" delay={1.4} />
-      <Bauble x="87%" len={110} size={44} kind="red" delay={0.7} />
+      <Bauble x="14%" len={90} size={50} kind="red" delay={0.2} thread="red" />
+      <HangingStar x="32%" len={50} size={34} delay={1.1} thread="red" />
+      <Bauble x="68%" len={56} size={46} kind="plaid" delay={1.4} thread="red" />
+      <Bauble x="87%" len={110} size={44} kind="red" delay={0.7} thread="red" />
 
       <div className="relative z-10">
         <motion.p {...rise(0)} className="font-serif text-[13px] font-semibold tracking-[0.42em] text-[#8c0b16]">

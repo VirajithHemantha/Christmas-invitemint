@@ -200,3 +200,9 @@ body.locked {
 ::-webkit-scrollbar { width: 6px; }
 ::-webkit-scrollbar-track { background: #0b0807; }
 ::-webkit-scrollbar-thumb { background: #5c4526; border-radius: 6px; }
+
+@keyframes rays {
+  to {
+    rotate: 360deg;
+  }
+}
