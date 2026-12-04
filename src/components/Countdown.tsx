@@ -128,10 +128,56 @@ function Glitter({ size }: { size: number }) {
   );
 }
 
+/** A flowing streak of golden light with sparkles drifting along it. */
+function Swoosh({ className, flip = false }: { className: string; flip?: boolean }) {
+  const id = useId().replace(/:/g, '');
+  const paths = ['M-10 150 C 70 120, 140 60, 260 40', 'M-10 168 C 80 140, 160 84, 280 66', 'M-10 132 C 60 110, 120 52, 230 22'];
+  return (
+    <svg viewBox="0 0 280 200" className={`pointer-events-none absolute ${className}`} style={flip ? { scale: '-1 1' } : undefined} fill="none">
+      <defs>
+        <linearGradient id={`s${id}`} x1="0" x2="1">
+          <stop offset="0" stopColor="#ffffff" stopOpacity="1" />
+          <stop offset="0.45" stopColor="#fff0b8" stopOpacity="0.9" />
+          <stop offset="1" stopColor="#ffd97a" stopOpacity="0" />
+        </linearGradient>
+        <filter id={`b${id}`} x="-20%" y="-50%" width="140%" height="200%">
+          <feGaussianBlur stdDeviation="2.2" />
+        </filter>
+      </defs>
+      {paths.map((d, i) => (
+        <g key={i}>
+          <path d={d} stroke={`url(#s${id})`} strokeWidth={[9, 6, 5][i]} filter={`url(#b${id})`} />
+          <path d={d} stroke={`url(#s${id})`} strokeWidth={[2.2, 1.5, 1.1][i]} />
+          <path
+            d={d}
+            stroke="#fffbe6"
+            strokeWidth="2.2"
+            strokeLinecap="round"
+            strokeDasharray="0.1 14"
+            style={{ animation: `swooshflow ${4 + i}s linear infinite` }}
+          />
+        </g>
+      ))}
+    </svg>
+  );
+}
+
+/** A glittering gold snowflake that turns very slowly. */
+function GoldFlake({ className, size, delay = 0 }: { className: string; size: number; delay?: number }) {
+  return (
+    <span className={`pointer-events-none absolute ${className}`} style={{ animation: `twinkle ${4 + delay}s ease-in-out ${-delay}s infinite` }}>
+      <Snowflake
+        className="text-[#fff3cc] drop-shadow-[0_0_2px_#c98a20] drop-shadow-[0_0_8px_rgba(255,220,130,0.95)]"
+        style={{ width: size, height: size, strokeWidth: 1.7, animation: `spinslow ${40 + delay * 6}s linear infinite` }}
+      />
+    </span>
+  );
+}
+
 const GOLD_BG = [
-  'radial-gradient(60% 34% at 50% 60%, rgba(255,251,232,0.95), rgba(255,240,200,0.4) 55%, transparent 80%)',
-  'radial-gradient(70% 30% at 50% 0%, rgba(255,246,228,0.9), transparent 75%)',
-  'linear-gradient(180deg, #fbe8c8 0%, #f7dbab 28%, #f1c985 58%, #e6b263 82%, #d89c48 100%)',
+  'radial-gradient(55% 32% at 50% 52%, rgba(255,250,228,0.95), rgba(255,236,180,0.45) 55%, transparent 80%)',
+  'radial-gradient(70% 26% at 50% 0%, rgba(255,244,220,0.85), transparent 75%)',
+  'radial-gradient(120% 80% at 50% 50%, #f9dfa4 0%, #f1c776 50%, #e2a84e 82%, #cf8e34 100%)',
 ].join(', ');
 
 /** A cream-and-gold pause between the red sections, ticking down to the night. */
@@ -144,7 +190,7 @@ export default function Countdown() {
 
   return (
     <section
-      className="relative overflow-hidden px-5 pb-24 pt-[clamp(14.5rem,60vw,18rem)] text-center"
+      className="relative overflow-hidden px-5 pb-[clamp(11rem,46vw,15rem)] pt-[clamp(14.5rem,60vw,18rem)] text-center"
       style={{ background: GOLD_BG }}
     >
       {/* gold shine: bokeh, a slow metallic sweep, glitter and dust */}
@@ -190,15 +236,28 @@ export default function Countdown() {
             <Glitter size={Math.round(s * 1.4)} />
           </span>
         ))}
-        <Snowflake className="absolute left-[3%] top-[48%] h-14 w-14 text-white/70" />
-        <Snowflake className="absolute right-[5%] top-[60%] h-10 w-10 text-white/50" />
       </div>
+
+      {/* golden light streaks */}
+      <Swoosh className="left-0 top-[24%] w-[78%]" />
+      <Swoosh className="right-0 top-[58%] w-[70%]" flip />
+
+      {/* gold snowflakes */}
+      <GoldFlake className="left-[42%] top-[22%]" size={34} delay={0} />
+      <GoldFlake className="right-[4%] top-[27%]" size={40} delay={1.5} />
+      <GoldFlake className="left-[4%] top-[36%]" size={30} delay={0.8} />
+      <GoldFlake className="left-[2%] top-[66%]" size={42} delay={2.2} />
+      <GoldFlake className="right-[5%] top-[50%] " size={28} delay={1.1} />
+      <GoldFlake className="right-[8%] top-[78%]" size={26} delay={2.8} />
 
       {/* poinsettia garlands */}
       <img src="/xmas/garland-poinsettia.webp" alt="" className="pointer-events-none absolute left-0 top-0 w-[52%] max-w-[300px] mix-blend-multiply" />
       <img src="/xmas/garland-poinsettia.webp" alt="" className="pointer-events-none absolute right-0 top-0 w-[52%] max-w-[300px] -scale-x-100 mix-blend-multiply" />
-      <img src="/xmas/garland-poinsettia.webp" alt="" className="pointer-events-none absolute bottom-0 left-0 w-[22%] max-w-[130px] -scale-y-100 mix-blend-multiply" />
-      <img src="/xmas/garland-poinsettia.webp" alt="" className="pointer-events-none absolute bottom-0 right-0 w-[22%] max-w-[130px] -scale-100 mix-blend-multiply" />
+      <img src="/xmas/gold-floor.webp" alt="" className="pointer-events-none absolute inset-x-0 bottom-0 w-full" />
+
+      {/* gold balls tucked into the garlands */}
+      <Bauble x="10%" len={150} size={40} kind="gold" delay={0.9} />
+      <Bauble x="91%" len={44} size={44} kind="gold" delay={1.7} />
 
       {/* ornaments on red ribbons */}
       <Bauble x="33%" len={92} size={54} kind="ornate" delay={0.2} thread="red" />
@@ -211,7 +270,7 @@ export default function Countdown() {
           COUNTING DOWN
         </motion.p>
         <motion.div {...rise(0.1)} className="mt-2">
-          <Divider tone="red" />
+          <Divider tone="antique" />
         </motion.div>
         <motion.h3
           {...rise(0.2)}

@@ -216,3 +216,11 @@ body.locked {
   0% { background-position: 120% 0; }
   60%, 100% { background-position: -20% 0; }
 }
+
+@keyframes swooshflow {
+  to { stroke-dashoffset: -140; }
+}
+
+@keyframes spinslow {
+  to { rotate: 360deg; }
+}

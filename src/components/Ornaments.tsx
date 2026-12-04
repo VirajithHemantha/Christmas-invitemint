@@ -3,9 +3,9 @@ import type { CSSProperties } from 'react';
 /* Hand-drawn Christmas ornaments shared by the date and venue sections. */
 
 
-export function Snowflake({ className = '' }: { className?: string }) {
+export function Snowflake({ className = '', style }: { className?: string; style?: CSSProperties }) {
   return (
-    <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round">
+    <svg viewBox="0 0 24 24" className={className} style={style} fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round">
       {[0, 60, 120].map((r) => (
         <g key={r} transform={`rotate(${r} 12 12)`}>
           <path d="M12 2v20M12 5l-2.2-2.2M12 5l2.2-2.2M12 19l-2.2 2.2M12 19l2.2 2.2" />
